@@ -57,18 +57,18 @@ python-bsu-2026/
 │   ├── io_utils.py        # Ввод-вывод CSV, JSON, Markdown
 │   ├── processing.py      # Бизнес-логика (CRUD, сортировка, фильтрация, статистика)
 │   ├── main.py            # Консольное меню и CLI-парсер argparse
-│   └── data/
-│       └── students.csv   # Демонстрационный набор данных
-├── tests/
-│   ├── __init__.py
-│   ├── conftest.py        # Общие фикстуры pytest
-│   ├── test_models.py     # Тесты класса Student
-│   ├── test_io_utils.py   # Тесты CSV, JSON, Markdown
-│   ├── test_processing.py # Тесты логики обработки и статистики
-│   └── test_main.py       # Интеграционные тесты CLI и argparse
+│   ├── data/
+│   │   └── students.csv   # Демонстрационный набор данных
+│   └── tests/             # Автотесты лабораторной работы № 2
+│       ├── __init__.py
+│       ├── conftest.py    # Фикстуры pytest
+│       ├── test_models.py
+│       ├── test_io_utils.py
+│       ├── test_processing.py
+│       └── test_main.py
 ├── .github/workflows/
 │   └── ci.yml             # Конфигурация GitHub Actions CI
-├── pytest.ini             # Настройки pytest
+├── pytest.ini             # Настройки pytest (testpaths = lb_2/tests)
 ├── requirements.txt       # Зависимости (pytest)
 ├── README.md              # Документация проекта
 └── REPORT.md              # Данный отчёт
@@ -237,10 +237,10 @@ configfile: pytest.ini
 plugins: anyio-4.15.1
 collecting ... collected 113 items
 
-tests/test_io_utils.py .............................                     [ 25%]
-tests/test_main.py ............................                          [ 50%]
-tests/test_models.py ...................                                 [ 67%]
-tests/test_processing.py .....................................           [100%]
+lb_2/tests/test_io_utils.py .............................                [ 25%]
+lb_2/tests/test_main.py ............................                     [ 50%]
+lb_2/tests/test_models.py ...................                            [ 67%]
+lb_2/tests/test_processing.py .....................................      [100%]
 
 ============================= 113 passed in 0.08s ==============================
 ```

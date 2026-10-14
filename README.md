@@ -17,18 +17,18 @@ python-bsu-2026/
 │   ├── io_utils.py        # чтение/запись CSV, экспорт в JSON и Markdown
 │   ├── processing.py      # CRUD, сортировка, фильтрация, статистика, ТОП-N
 │   ├── main.py            # интерактивное консольное меню и CLI-флаги
-│   └── data/
-│       └── students.csv   # демонстрационный CSV-файл
-├── tests/
-│   ├── __init__.py
-│   ├── conftest.py        # фикстуры pytest
-│   ├── test_models.py     # тесты Student
-│   ├── test_io_utils.py   # тесты CSV, JSON, Markdown
-│   ├── test_processing.py # тесты логики обработки
-│   └── test_main.py       # тесты CLI
+│   ├── data/
+│   │   └── students.csv   # демонстрационный CSV-файл
+│   └── tests/             # автотесты лабораторной работы № 2
+│       ├── __init__.py
+│       ├── conftest.py
+│       ├── test_models.py
+│       ├── test_io_utils.py
+│       ├── test_processing.py
+│       └── test_main.py
 ├── .github/workflows/
 │   └── ci.yml             # GitHub Actions CI
-├── pytest.ini             # настройки pytest
+├── pytest.ini             # настройки pytest (testpaths = lb_2/tests)
 ├── requirements.txt       # зависимости (pytest)
 ├── README.md              # инструкции по запуску
 └── REPORT.md              # отчёт и ответы на вопросы к защите
@@ -108,5 +108,7 @@ python3 -m lb_2 -f lb_2/data/students.csv --export-json out.json --export-md out
 pip install -r requirements.txt
 
 # Запуск тестов (113 тестов)
-pytest tests/ -v
+pytest -v
+# или с явным указанием каталога:
+pytest lb_2/tests/ -v
 ```
