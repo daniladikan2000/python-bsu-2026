@@ -1,4 +1,4 @@
-from lb_2.errors import InvalidGradeError
+from lab2.errors import InvalidGradeError
 
 MIN_GRADE = 0
 MAX_GRADE = 100

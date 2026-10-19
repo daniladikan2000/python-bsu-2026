@@ -3,9 +3,9 @@ import json
 from pathlib import Path
 import pytest
 
-from lb_2.errors import CSVFormatError, FileNotFoundAppError, InvalidGradeError
-from lb_2.io_utils import export_json, export_markdown, read_csv, write_csv
-from lb_2.models import Student
+from lab2.errors import CSVFormatError, FileNotFoundAppError, InvalidGradeError
+from lab2.io_utils import export_json, export_markdown, read_csv, write_csv
+from lab2.models import Student
 
 
 class TestReadCsvValid:

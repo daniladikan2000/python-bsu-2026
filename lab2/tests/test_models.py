@@ -1,6 +1,6 @@
 import pytest
-from lb_2.errors import InvalidGradeError
-from lb_2.models import Student
+from lab2.errors import InvalidGradeError
+from lab2.models import Student
 
 
 class TestStudentConstruction:

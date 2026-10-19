@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 from collections.abc import Sequence
 
-from lb_2.errors import CSVFormatError, FileNotFoundAppError, InvalidGradeError
-from lb_2.models import Student, MIN_GRADE, MAX_GRADE
+from lab2.errors import CSVFormatError, FileNotFoundAppError, InvalidGradeError
+from lab2.models import Student, MIN_GRADE, MAX_GRADE
 
 
 def _parse_grade(raw: str) -> int | None:

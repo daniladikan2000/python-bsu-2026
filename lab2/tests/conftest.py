@@ -1,6 +1,6 @@
 from pathlib import Path
 import pytest
-from lb_2.models import Student
+from lab2.models import Student
 
 
 @pytest.fixture()

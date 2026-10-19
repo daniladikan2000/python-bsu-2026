@@ -1,10 +1,10 @@
 import argparse
 import sys
 
-from lb_2.errors import AppError, DuplicateStudentError, InvalidGradeError, StudentNotFoundError
-from lb_2.io_utils import export_json, export_markdown, read_csv, write_csv
-from lb_2.models import Student
-from lb_2.processing import (
+from lab2.errors import AppError, DuplicateStudentError, InvalidGradeError, StudentNotFoundError
+from lab2.io_utils import export_json, export_markdown, read_csv, write_csv
+from lab2.models import Student
+from lab2.processing import (
     add_student,
     filter_students,
     group_statistics,
@@ -244,7 +244,7 @@ def run(initial_path: str | None = None) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(prog="python -m lb_2")
+    parser = argparse.ArgumentParser(prog="python -m lab2")
     parser.add_argument("file", nargs="?", default=None)
     parser.add_argument("-f", "--file", dest="csv_file", default=None)
     parser.add_argument("-i", "--interactive", action="store_true")

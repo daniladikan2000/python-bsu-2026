@@ -1,5 +1,5 @@
 import pytest
-from lb_2.main import main, run
+from lab2.main import main, run
 
 
 class TestCLIBasicNavigation:

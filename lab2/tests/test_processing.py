@@ -1,7 +1,7 @@
 import pytest
-from lb_2.errors import DuplicateStudentError, InvalidGradeError, StudentNotFoundError
-from lb_2.models import Student
-from lb_2.processing import (
+from lab2.errors import DuplicateStudentError, InvalidGradeError, StudentNotFoundError
+from lab2.models import Student
+from lab2.processing import (
     add_student,
     filter_students,
     get_student,

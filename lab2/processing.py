@@ -1,8 +1,8 @@
 import statistics
 from collections.abc import Sequence
 
-from lb_2.errors import DuplicateStudentError, StudentNotFoundError
-from lb_2.models import Student
+from lab2.errors import DuplicateStudentError, StudentNotFoundError
+from lab2.models import Student
 
 
 def add_student(students: list[Student], student: Student) -> None:
