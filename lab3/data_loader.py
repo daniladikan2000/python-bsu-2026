@@ -1,7 +1,3 @@
-"""
-Модуль загрузки и первичной обработки набора данных German Credit Data.
-"""
-
 from pathlib import Path
 from typing import Dict, List, Optional
 import pandas as pd
@@ -60,7 +56,6 @@ CATEGORICAL_COLUMNS: List[str] = [
 
 TARGET_COLUMN: str = "credit_risk"
 
-# Словари расшифровки значений в соответствии со спецификацией german.doc
 VALUE_MAPPINGS: Dict[str, Dict[str, str]] = {
     "checking_status": {
         "A11": "< 0 DM",

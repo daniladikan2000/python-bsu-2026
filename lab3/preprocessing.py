@@ -1,8 +1,3 @@
-"""
-Модуль предобработки данных: обработка пропусков, кодирование категориальных признаков
-и формирование производных признаков (Feature Engineering).
-"""
-
 from typing import Dict, List, Optional, Tuple
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder
