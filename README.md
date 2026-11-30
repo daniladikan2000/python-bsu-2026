@@ -13,6 +13,12 @@
   - Отчёт (Markdown): [lab2/REPORT.md](lab2/REPORT.md)
   - Автотесты: [lab2/tests/](lab2/tests/)
 
+- **[Лабораторная работа № 3](lab3/README.md)**: Анализ набора данных German Credit Data (EDA, визуализация, SQLite).
+  - Инструкция по запуску: [lab3/README.md](lab3/README.md)
+  - Отчёт (PDF): [lab3/report/main.pdf](lab3/report/main.pdf)
+  - Отчёт (LaTeX): [lab3/report/main.tex](lab3/report/main.tex)
+  - База данных SQLite: [lab3/german_credit.db](lab3/german_credit.db)
+
 ---
 
 ## Общие инструкции

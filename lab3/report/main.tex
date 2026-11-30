@@ -1,0 +1,810 @@
+% !TEX program = xelatex
+% Отчёт по лабораторной работе № 3
+% Оформление: стандарт БГУ (Times New Roman 14pt, 1.5 интервал, поля 30/10/20/20 мм)
+\documentclass[a4paper,14pt]{extarticle}
+
+% ============================================================================
+% КОДИРОВКА И ШРИФТЫ (XeLaTeX)
+% ============================================================================
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Courier New}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+
+% ============================================================================
+% ГЕОМЕТРИЯ СТРАНИЦЫ (стандарт БГУ: левое 30 мм, правое 10 мм, верх/низ 20 мм)
+% ============================================================================
+\usepackage[
+  left=30mm,
+  right=10mm,
+  top=20mm,
+  bottom=20mm
+]{geometry}
+
+% ============================================================================
+% МЕЖСТРОЧНЫЙ ИНТЕРВАЛ (1.5) И АБЗАЦНЫЙ ОТСТУП (1.25 см)
+% ============================================================================
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\sloppy
+
+% ============================================================================
+% ГРАФИКА, ТАБЛИЦЫ, ЦВЕТА
+% ============================================================================
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+% ============================================================================
+% ЛИСТИНГИ КОДА
+% ============================================================================
+\usepackage{listings}
+\lstset{
+  basicstyle=\small\ttfamily,
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  breakatwhitespace=false,
+  tabsize=4,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  captionpos=b,
+  xleftmargin=1.25cm,
+  framexleftmargin=1.25cm,
+  extendedchars=true,
+  inputencoding=utf8
+}
+
+\lstdefinestyle{python}{
+  language=Python,
+  keywordstyle=\bfseries\color{blue!70!black},
+  stringstyle=\color{red!60!black},
+  commentstyle=\itshape\color{green!50!black},
+  morekeywords={as, with, True, False, None, self, yield, lambda}
+}
+
+\lstdefinestyle{sql}{
+  language=SQL,
+  keywordstyle=\bfseries\color{blue!70!black},
+  stringstyle=\color{red!60!black},
+  commentstyle=\itshape\color{green!50!black},
+  morekeywords={AUTOINCREMENT, TEXT, INTEGER, REAL, LIMIT, ROUND, AVG, SUM, COUNT, IF, CASE, WHEN, THEN, ELSE, END}
+}
+
+% ============================================================================
+% ЗАГОЛОВКИ СЕКЦИЙ (стандарт БГУ: 15pt полужирный, без точки в конце)
+% ============================================================================
+\usepackage{titlesec}
+
+% Заголовки основных структурных частей / глав: по центру, прописными, 15pt полужирный
+\titleformat{\section}
+  {\normalfont\fontsize{15}{18}\bfseries\centering}
+  {\thesection}{0.5em}{\MakeUppercase}
+
+% Заголовки разделов: с абзацного отступа, строчными (кроме первой), 15pt полужирный, без точки
+\titleformat{\subsection}
+  {\normalfont\fontsize{15}{18}\bfseries}
+  {\thesubsection}{0.5em}{}
+
+% Заголовки подразделов: с абзацного отступа, 14pt полужирный, без точки
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{14}{17}\bfseries}
+  {\thesubsubsection}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{\baselineskip}{2\baselineskip}
+\titlespacing*{\subsection}{\parindent}{1.5\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsection}{\parindent}{\baselineskip}{0.5\baselineskip}
+
+% Оформление заголовка ОГЛАВЛЕНИЕ по стандарту БГУ
+\addto\captionsrussian{\renewcommand{\contentsname}{\MakeUppercase{Оглавление}}}
+
+% ============================================================================
+% ПОДПИСИ К РИСУНКАМ, ТАБЛИЦАМ И ЛИСТИНГАМ (стандарт БГУ: через тире, без точки)
+% ============================================================================
+\usepackage{caption}
+\captionsetup[figure]{
+  labelsep=endash,
+  justification=centering,
+  font=small,
+  skip=6pt,
+  name=Рисунок
+}
+\captionsetup[table]{
+  labelsep=endash,
+  justification=raggedright,
+  singlelinecheck=false,
+  font=small,
+  skip=4pt,
+  name=Таблица
+}
+
+% ============================================================================
+% ГИПЕРССЫЛКИ
+% ============================================================================
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue!60!black,
+  citecolor=black,
+  pdfencoding=auto
+}
+
+% ============================================================================
+% НУМЕРАЦИЯ РИСУНКОВ / ТАБЛИЦ / ЛИСТИНГОВ В ПРЕДЕЛАХ РАЗДЕЛА
+% ============================================================================
+\usepackage{chngcntr}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\AtBeginDocument{
+  \counterwithin{lstlisting}{section}
+  \renewcommand{\lstlistingname}{Листинг}
+}
+
+% ============================================================================
+% КОЛОНТИТУЛЫ И НУМЕРАЦИЯ СТРАНИЦ
+% ============================================================================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% ============================================================================
+% МАТЕМАТИКА
+% ============================================================================
+\usepackage{amsmath,amssymb}
+
+% ============================================================================
+% НАЧАЛО ДОКУМЕНТА
+% ============================================================================
+\begin{document}
+
+% ============================================================================
+% ТИТУЛЬНЫЙ ЛИСТ
+% ============================================================================
+\thispagestyle{plain}
+\begin{center}
+
+\textbf{МИНИСТЕРСТВО ОБРАЗОВАНИЯ РЕСПУБЛИКИ БЕЛАРУСЬ}
+
+\textbf{БЕЛОРУССКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ}
+
+Факультет прикладной математики и информатики
+
+Кафедра фундаментальной математики и интеллектуальных систем
+
+\vspace{3.5cm}
+
+{\fontsize{20}{24}\selectfont\textbf{ОТЧЁТ}}
+
+{\fontsize{18}{22}\selectfont\textbf{по лабораторной работе № 3}}
+
+\vspace{0.5cm}
+
+{\fontsize{14}{17}\selectfont\textbf{<<Обработка данных на языке Python.\\
+Анализ набора данных German Credit Data>>}}
+
+\vspace{0.3cm}
+
+{\itshape по дисциплине <<Основы программирования на Python>>}
+
+\end{center}
+
+\vspace{3cm}
+
+\begin{flushright}
+\textbf{Выполнил:}\\
+студент 2 курса\\
+Дикан Данила\\[1cm]
+\textbf{Проверил:}\\
+старший преподаватель\\
+Станислав Витальевич Шолтанюк\\
+\end{flushright}
+
+\vfill
+
+\begin{center}
+\textbf{Минск, 2026}
+\end{center}
+
+\newpage
+
+% ============================================================================
+% ОГЛАВЛЕНИЕ
+% ============================================================================
+\tableofcontents
+\newpage
+
+% ============================================================================
+% 1. ВВЕДЕНИЕ
+% ============================================================================
+\section*{ВВЕДЕНИЕ}
+\addcontentsline{toc}{section}{Введение}
+
+В современной банковской сфере и финансовом секторе кредитный скоринг играет определяющую роль при принятии решений о выдаче заемных средств. Ошибочная оценка платежеспособности заемщика влечет прямые финансовые убытки, при этом цена ошибки первого рода (выдача кредита недобросовестному клиенту) в кредитном скоринге традиционно оценивается в 5 раз выше, чем цена ошибки второго рода (отказ надежному клиенту).
+
+\subsection*{Цель работы}
+\addcontentsline{toc}{subsection}{Цель работы}
+
+Закрепить практические навыки работы с реальными наборами данных на языке Python, освоить инструменты разведочного анализа данных (EDA), методы описательной статистики, средства визуализации (\texttt{matplotlib}, \texttt{seaborn}), кодирование признаков для машинного обучения (\texttt{scikit-learn}), а также организацию хранения и аналитических выборок в реляционной СУБД SQLite.
+
+\subsection*{Планируемые методы}
+\addcontentsline{toc}{subsection}{Планируемые методы}
+
+\begin{enumerate}
+  \item Загрузка и первичная валидация данных с проверкой целостности и пропущенных значений.
+  \item Предобработка: расшифровка категориальных кодов, кодирование методом \texttt{LabelEncoder}, формирование когортных признаков (Feature Engineering).
+  \item Описательный статистический анализ числовых и категориальных характеристик (расчет среднего, медианы, дисперсии, размаха, квантилей, асимметрии).
+  \item Корреляционный анализ взаимосвязей между финансовыми метриками и фактом наступления дефолта.
+  \item Многофакторный визуальный анализ с применением гистограмм с KDE, диаграмм размаха, корреляционных тепловых карт и столбчатых диаграмм.
+  \item Развертывание реляционной базы данных SQLite, загрузка предобработанных данных и выполнение комплекса аналитических SQL-запросов.
+\end{enumerate}
+
+\subsection*{Исследовательские вопросы}
+\addcontentsline{toc}{subsection}{Исследовательские вопросы}
+
+\begin{itemize}
+  \item Какие социально-демографические и финансовые факторы наиболее сильно ассоциированы с кредитным дефолтом?
+  \item Как размер кредита и срок его погашения влияют на вероятность возврата?
+  \item Существует ли зависимость между целью кредита и уровнем риска?
+  \item Насколько надежным маркером надежности заемщика является состояние его текущего банковского счета?
+\end{itemize}
+
+% ============================================================================
+% 1. ЗАГРУЗКА И ПОДГОТОВКА ДАННЫХ
+% ============================================================================
+\newpage
+\section{Загрузка и подготовка данных}
+
+\subsection{Источник и структура данных}
+
+В работе исследуется классический бенчмарк-датасет \textbf{German Credit Data} (Statlog German Credit Data), подготовленный профессором Хансом Хофманном (Университет Гамбурга) и доступный в репозитории UCI Machine Learning Repository.
+
+Файл данных: \texttt{lab3/statlog+german+credit+data/german.data}.\\
+Объем набора данных составляет \textbf{1000 наблюдений} и \textbf{21 атрибут} (20 признаков и 1 целевая переменная), представленных в таблице~\ref{tab:features}.
+
+\begin{table}[H]
+\centering
+\caption{Описание признаков набора данных German Credit Data}
+\label{tab:features}
+\small
+\begin{tabularx}{\textwidth}{|c|l|l|X|}
+\hline
+\rowcolor{blue!15}
+\textbf{№} & \textbf{Признак} & \textbf{Тип} & \textbf{Описание} \\
+\hline
+1 & \texttt{checking\_status} & Категор. & Статус текущего счета \\
+\hline
+2 & \texttt{duration\_months} & Числовой & Срок кредитования в месяцах \\
+\hline
+3 & \texttt{credit\_history} & Категор. & Кредитная история заемщика \\
+\hline
+4 & \texttt{purpose} & Категор. & Цель получения кредита \\
+\hline
+5 & \texttt{credit\_amount} & Числовой & Сумма кредита (DM) \\
+\hline
+6 & \texttt{savings\_account} & Категор. & Сберегательный счет \\
+\hline
+7 & \texttt{employment\_since} & Категор. & Стаж на текущем месте работы \\
+\hline
+8 & \texttt{installment\_rate} & Числовой & Ставка платежа (\% от дохода) \\
+\hline
+9 & \texttt{personal\_status\_sex} & Категор. & Семейное положение и пол \\
+\hline
+10 & \texttt{other\_debtors} & Категор. & Другие должники / поручители \\
+\hline
+11 & \texttt{residence\_since} & Числовой & Срок проживания (годы) \\
+\hline
+12 & \texttt{property} & Категор. & Имущество / недвижимость \\
+\hline
+13 & \texttt{age} & Числовой & Возраст в годах \\
+\hline
+14 & \texttt{other\_installments} & Категор. & Другие рассрочки \\
+\hline
+15 & \texttt{housing} & Категор. & Тип жилья \\
+\hline
+16 & \texttt{existing\_credits} & Числовой & Число открытых кредитов \\
+\hline
+17 & \texttt{job} & Категор. & Квалификация / тип работы \\
+\hline
+18 & \texttt{people\_liable} & Числовой & Число иждивенцев \\
+\hline
+19 & \texttt{telephone} & Категор. & Наличие телефона \\
+\hline
+20 & \texttt{foreign\_worker} & Категор. & Иностранный рабочий \\
+\hline
+21 & \texttt{credit\_risk} & Целевой & 1~=~Good (700), 2~=~Bad (300) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Обработка пропущенных значений}
+
+Проверка целостности данных с помощью \texttt{df.isnull().sum()} показала, что пропущенные значения в датасете \textbf{отсутствуют} (0 пропусков по всем 21 колонкам). В модуле \texttt{preprocessing.py} реализована защитная процедура \texttt{handle\_missing\_values()}, которая при необходимости заполняет числовые пропуски медианой, а категориальные~--- модой.
+
+\subsection{Кодирование категориальных переменных}
+
+Для подготовки данных к анализу применены следующие преобразования:
+
+\begin{enumerate}
+  \item \textbf{Расшифровка кодов (Data Mapping):} все буквенно-цифровые коды спецификации (\texttt{A11}, \texttt{A40}, \ldots) декодированы в понятные текстовые метки на русском языке (столбцы \texttt{*\_desc}).
+  \item \textbf{Label Encoding:} все 13 категориальных признаков закодированы в целочисленный формат $[0, k{-}1]$ с помощью \texttt{sklearn.preprocessing.LabelEncoder}.
+  \item \textbf{Feature Engineering:}
+  \begin{itemize}
+    \item \texttt{is\_bad\_risk}~--- бинарный индикатор дефолта ($1$ для \texttt{credit\_risk == 2}, $0$ для \texttt{credit\_risk == 1});
+    \item \texttt{age\_group}~--- возрастные когорты ($<25$, $25{-}35$, $36{-}50$, $>50$);
+    \item \texttt{credit\_amount\_group} и \texttt{duration\_group}~--- ранжирование по диапазонам суммы и срока.
+  \end{itemize}
+\end{enumerate}
+
+% ============================================================================
+% 2. АНАЛИЗ ДАННЫХ
+% ============================================================================
+\newpage
+\section{Анализ данных}
+
+\subsection{Описание числовых признаков}
+
+В таблице~\ref{tab:numstats} представлены основные описательные статистики 7 числовых признаков.
+
+\begin{table}[H]
+\centering
+\caption{Описательные статистики числовых признаков}
+\label{tab:numstats}
+\small
+\begin{tabular}{|l|r|r|r|r|r|r|r|r|}
+\hline
+\rowcolor{blue!15}
+\textbf{Признак} & \textbf{Mean} & \textbf{Std} & \textbf{Min} & \textbf{25\%} & \textbf{Med} & \textbf{75\%} & \textbf{Max} & \textbf{Skew} \\
+\hline
+\texttt{duration\_months} & 20.90 & 12.06 & 4 & 12 & 18 & 24 & 72 & +1.09 \\
+\hline
+\texttt{credit\_amount} & 3271 & 2823 & 250 & 1366 & 2320 & 3972 & 18424 & +1.95 \\
+\hline
+\texttt{installment\_rate} & 2.97 & 1.12 & 1 & 2 & 3 & 4 & 4 & $-$0.53 \\
+\hline
+\texttt{residence\_since} & 2.85 & 1.10 & 1 & 2 & 3 & 4 & 4 & $-$0.27 \\
+\hline
+\texttt{age} & 35.55 & 11.38 & 19 & 27 & 33 & 42 & 75 & +1.02 \\
+\hline
+\texttt{existing\_credits} & 1.41 & 0.58 & 1 & 1 & 1 & 2 & 4 & +1.27 \\
+\hline
+\texttt{people\_liable} & 1.15 & 0.36 & 1 & 1 & 1 & 1 & 2 & +1.91 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Анализ распределений и выбросов}
+
+\begin{itemize}
+  \item \textbf{Сумма кредита (\texttt{credit\_amount}):} выраженная правосторонняя асимметрия ($\text{skew} = +1.95$). Среднее значение (3271~DM) значительно превышает медиану (2320~DM). Наблюдается длинный правый хвост распределения с экстремальными займами до 18\,424~DM. Межквартильный размах (IQR) составляет 2607~DM.
+
+  \item \textbf{Срок кредитования (\texttt{duration\_months}):} правосторонняя скошенность ($\text{skew} = +1.09$). Медианный срок~--- 18 месяцев. 75\% кредитов берутся на срок до 24 месяцев. Максимальный срок~--- 72 месяца.
+
+  \item \textbf{Возраст (\texttt{age}):} умеренная асимметрия ($\text{skew} = +1.02$). Медианный возраст~--- 33 года, половина заемщиков находится в диапазоне 27--42 лет.
+\end{itemize}
+
+\subsection{Анализ категориальных признаков}
+
+\begin{itemize}
+  \item \textbf{Цели кредита:} наиболее частые~--- покупка радио/ТВ (28\%), нового автомобиля (23.4\%), мебели (18.1\%).
+  \item \textbf{Статус счета:} 39.4\% клиентов не имеют текущего счета; 27.4\% имеют отрицательный баланс ($<0$~DM); только 6.3\% имеют остаток $\geq 200$~DM.
+  \item \textbf{Кредитная история:} 53\% заемщиков своевременно выплачивают текущие кредиты.
+  \item \textbf{Жилье:} 71.3\% проживает в собственном жилье.
+\end{itemize}
+
+\subsection{Ключевые выводы корреляционного анализа}
+
+Корреляция числовых признаков с бинарным индикатором дефолта (\texttt{is\_bad\_risk}):
+
+\begin{enumerate}
+  \item \textbf{Срок кредита:} $r = +0.215$~--- умеренная положительная связь.
+  \item \textbf{Сумма кредита:} $r = +0.155$~--- положительная связь.
+  \item \textbf{Возраст:} $r = -0.091$~--- отрицательная связь (молодые чаще допускают дефолт).
+  \item \textbf{Ставка взноса:} $r = +0.072$~--- небольшой рост риска.
+  \item Остальные признаки: $|r| < 0.05$ (близкие к нулю).
+\end{enumerate}
+
+% ============================================================================
+% 3. ВИЗУАЛЬНЫЙ АНАЛИЗ
+% ============================================================================
+\newpage
+\section{Визуальный анализ}
+
+В рамках лабораторной работы сформирован комплекс из пяти визуализаций высокого разрешения (300~DPI).
+
+\subsection{Распределение числовых признаков}
+
+На рисунке~\ref{fig:distributions} представлены гистограммы с наложенными кривыми ядерной оценки плотности (KDE) и вертикальными линиями среднего значения и медианы.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/01_numerical_distributions.png}
+  \caption{Распределение числовых признаков (сумма кредита, срок, возраст)}
+  \label{fig:distributions}
+\end{figure}
+
+\textbf{Интерпретация:}
+Все три признака демонстрируют правостороннюю скошенность. Для суммы кредита основная масса сосредоточена в диапазоне 1000--3500~DM. Для срока кредита выражены пики в точках 12, 18, 24, 36 и 48 месяцев (стандартные банковские продукты). Распределение возраста имеет пик в окрестности 25--35 лет.
+
+\subsection{Анализ выбросов (Boxplot-диаграммы)}
+
+На рисунке~\ref{fig:boxplots} показаны диаграммы размаха числовых признаков по категориям риска.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/02_boxplots_by_risk.png}
+  \caption{Диаграммы размаха по категориям риска (Good vs Bad)}
+  \label{fig:boxplots}
+\end{figure}
+
+\textbf{Интерпретация:}
+\begin{itemize}
+  \item \textbf{Сумма кредита:} медиана у проблемных заемщиков (2574~DM) выше медианы надежных (2244~DM).
+  \item \textbf{Срок кредита:} медиана Bad~--- 24 мес. против 18 мес. у Good.
+  \item \textbf{Возраст:} медиана Bad~--- 31 год против 34 лет у Good.
+\end{itemize}
+
+\subsection{Корреляционная матрица}
+
+На рисунке~\ref{fig:correlation} представлена тепловая карта коэффициентов парной линейной корреляции Пирсона.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{../figures/03_correlation_heatmap.png}
+  \caption{Тепловая карта корреляционной матрицы Пирсона}
+  \label{fig:correlation}
+\end{figure}
+
+\textbf{Интерпретация:}
+Наиболее сильная взаимная связь~--- между суммой кредита и его сроком ($r = +0.62$). Срок кредита и сумма имеют максимальную положительную корреляцию с риском дефолта ($+0.21$ и $+0.15$ соответственно).
+
+\subsection{Категориальные факторы}
+
+На рисунке~\ref{fig:categorical} приведено распределение ключевых категориальных факторов с разделением по статусу надежности.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/04_categorical_bars.png}
+  \caption{Категориальные признаки по кредитному риску}
+  \label{fig:categorical}
+\end{figure}
+
+\textbf{Интерпретация:}
+Клиенты с дефицитным счетом ($<0$~DM) демонстрируют дефолт в 49.3\% случаев. Клиенты без текущего счета~--- всего 11.7\%. Собственники жилья имеют существенно более низкий риск невозврата.
+
+\subsection{Риск дефолта по целям кредитования}
+
+На рисунке~\ref{fig:purpose_risk} показана доля невозврата по каждой цели кредита.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/05_purpose_risk.png}
+  \caption{Доля невозврата по целям кредитования}
+  \label{fig:purpose_risk}
+\end{figure}
+
+\textbf{Интерпретация:}
+Наиболее рискованные цели: <<Образование>> (44\%), <<Другое>> (41.7\%), <<Новый автомобиль>> (38\%). Наиболее надежные: <<Переобучение>> (11.1\%), <<Подержанный автомобиль>> (16.5\%).
+
+% ============================================================================
+% 4. РАБОТА С БАЗОЙ ДАННЫХ SQLite
+% ============================================================================
+\newpage
+\section{Работа с базой данных SQLite}
+
+Датасет загружен в реляционную базу данных SQLite \texttt{german\_credit.db}. Таблица \texttt{german\_credit} содержит 1000 строк.
+
+\subsection{Схема таблицы}
+
+\begin{lstlisting}[style=sql, caption={Схема таблицы \texttt{german\_credit}}, label={lst:schema}]
+CREATE TABLE IF NOT EXISTS german_credit (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    checking_status TEXT NOT NULL,
+    checking_status_desc TEXT,
+    duration_months INTEGER NOT NULL,
+    credit_history TEXT NOT NULL,
+    purpose TEXT NOT NULL,
+    purpose_desc TEXT,
+    credit_amount INTEGER NOT NULL,
+    savings_account TEXT NOT NULL,
+    age INTEGER NOT NULL,
+    age_group TEXT,
+    credit_risk INTEGER NOT NULL,
+    credit_risk_desc TEXT,
+    is_bad_risk INTEGER NOT NULL
+    -- ... (полная схема в database.py)
+);
+\end{lstlisting}
+
+\subsection{Выполненные SQL-запросы}
+
+\subsubsection{Запрос 1. Молодые заемщики с крупными кредитами}
+
+\textit{Цель:} выявление группы молодых клиентов ($<25$ лет) с кредитами $>4000$~DM (листинг~\ref{lst:q1}, таблица~\ref{tab:q1}).
+
+\begin{lstlisting}[style=sql, caption={Запрос 1 --- фильтрация}, label={lst:q1}]
+SELECT id, age, purpose_desc AS purpose,
+       credit_amount, duration_months,
+       credit_risk_desc AS risk_status
+FROM german_credit
+WHERE age < 25 AND credit_amount > 4000
+ORDER BY credit_amount DESC LIMIT 5;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Результат запроса 1}
+\label{tab:q1}
+\small
+\begin{tabular}{|r|r|l|r|r|l|}
+\hline
+\rowcolor{blue!15}
+\textbf{id} & \textbf{age} & \textbf{purpose} & \textbf{amount} & \textbf{dur.} & \textbf{risk\_status} \\
+\hline
+888 & 23 & Бизнес & 15672 & 48 & Плохой (Bad) \\
+\hline
+638 & 21 & Радио/ТВ & 15653 & 60 & Хороший (Good) \\
+\hline
+237 & 23 & Новый авто & 14555 & 6 & Плохой (Bad) \\
+\hline
+334 & 24 & Подерж. авто & 11590 & 48 & Плохой (Bad) \\
+\hline
+737 & 23 & Подерж. авто & 11560 & 24 & Плохой (Bad) \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Вывод:} 4 из 5 крупнейших кредитов среди заемщиков младше 25 лет~--- дефолтные (80\%), что подтверждает уязвимость молодых заемщиков.
+
+\subsubsection{Запрос 2. Агрегация по кредитному статусу}
+
+\begin{lstlisting}[style=sql, caption={Запрос 2 --- агрегация}, label={lst:q2}]
+SELECT credit_risk_desc AS risk_category,
+       COUNT(*) AS total_clients,
+       ROUND(AVG(credit_amount), 2) AS avg_amount,
+       ROUND(AVG(duration_months), 1) AS avg_duration,
+       ROUND(AVG(age), 1) AS avg_age
+FROM german_credit
+GROUP BY credit_risk_desc;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Результат запроса 2 --- средние метрики по статусу}
+\label{tab:q2}
+\small
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+\rowcolor{blue!15}
+\textbf{Категория} & \textbf{Клиентов} & \textbf{Ср. сумма} & \textbf{Ср. срок} & \textbf{Ср. возр.} \\
+\hline
+Плохой (Bad) & 300 & 3938.13 & 24.9 & 34.0 \\
+\hline
+Хороший (Good) & 700 & 2985.46 & 19.2 & 36.2 \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Вывод:} проблемные заемщики берут кредиты на 32\% большую сумму (3938 vs 2985~DM) и на 30\% больший срок, будучи на 2.2 года моложе.
+
+\subsubsection{Запрос 3. Статистика по целям кредита}
+
+\begin{lstlisting}[style=sql, caption={Запрос 3 --- по целям}, label={lst:q3}]
+SELECT purpose_desc AS credit_purpose,
+       COUNT(*) AS total,
+       ROUND(AVG(credit_amount), 2) AS avg_amount,
+       ROUND(AVG(is_bad_risk) * 100.0, 2) AS default_pct
+FROM german_credit
+GROUP BY purpose_desc ORDER BY total DESC;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Результат запроса 3 --- доля дефолта по целям}
+\label{tab:q3}
+\small
+\begin{tabular}{|l|r|r|r|}
+\hline
+\rowcolor{blue!15}
+\textbf{Цель} & \textbf{Клиентов} & \textbf{Ср. сумма} & \textbf{Дефолт \%} \\
+\hline
+Радио/ТВ & 280 & 2488 & 22.1\% \\
+\hline
+Новый авто & 234 & 3063 & 38.0\% \\
+\hline
+Мебель & 181 & 3067 & 32.0\% \\
+\hline
+Подерж. авто & 103 & 5370 & 16.5\% \\
+\hline
+Бизнес & 97 & 4158 & 35.1\% \\
+\hline
+Образование & 50 & 3180 & 44.0\% \\
+\hline
+Ремонт & 22 & 2728 & 36.4\% \\
+\hline
+Другое & 12 & 8209 & 41.7\% \\
+\hline
+Быт. техника & 12 & 1498 & 33.3\% \\
+\hline
+Переобучение & 9 & 1206 & 11.1\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Запрос 4. Возрастные когорты}
+
+\begin{lstlisting}[style=sql, caption={Запрос 4 --- возрастные группы}, label={lst:q4}]
+SELECT age_group,
+       COUNT(*) AS clients_count,
+       ROUND(AVG(credit_amount), 2) AS avg_amount,
+       ROUND(AVG(is_bad_risk) * 100.0, 2) AS default_pct
+FROM german_credit GROUP BY age_group;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Результат запроса 4 --- возрастные группы и риск}
+\label{tab:q4}
+\small
+\begin{tabular}{|l|r|r|r|}
+\hline
+\rowcolor{blue!15}
+\textbf{Группа} & \textbf{Клиентов} & \textbf{Ср. сумма} & \textbf{Дефолт \%} \\
+\hline
+$<25$ & 149 & 2959 & 40.9\% \\
+\hline
+25--35 & 399 & 3293 & 32.8\% \\
+\hline
+36--50 & 327 & 3385 & 22.6\% \\
+\hline
+$>50$ & 125 & 3276 & 27.2\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Вывод:} четкая обратная зависимость: молодые ($<25$)~--- дефолт 40.9\%, а группа 36--50 лет~--- всего 22.6\%.
+
+\subsubsection{Запрос 5. Влияние статуса счета}
+
+\begin{lstlisting}[style=sql, caption={Запрос 5 --- статус счета}, label={lst:q5}]
+SELECT checking_status_desc AS checking_account,
+       COUNT(*) AS total,
+       ROUND(AVG(is_bad_risk) * 100.0, 2) AS default_pct
+FROM german_credit
+GROUP BY checking_status_desc
+ORDER BY default_pct DESC;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Результат запроса 5 --- статус счета и дефолт}
+\label{tab:q5}
+\small
+\begin{tabular}{|l|r|r|}
+\hline
+\rowcolor{blue!15}
+\textbf{Счёт} & \textbf{Клиентов} & \textbf{Дефолт \%} \\
+\hline
+$<0$ DM & 274 & 49.3\% \\
+\hline
+0--200 DM & 269 & 39.0\% \\
+\hline
+$\geq 200$ DM & 63 & 22.2\% \\
+\hline
+Нет счета & 394 & 11.7\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Вывод:} статус счета~--- сильнейший предиктор: отрицательный баланс~--- дефолт 49.3\%, без счета~--- 11.7\% (разница в 4.2 раза).
+
+\subsubsection{Запрос 6. Топ-5 крупнейших кредитов}
+
+\begin{lstlisting}[style=sql, caption={Запрос 6 --- топ-5}, label={lst:q6}]
+SELECT id, credit_amount, duration_months,
+       purpose_desc AS purpose, age,
+       credit_risk_desc AS risk_status
+FROM german_credit
+ORDER BY credit_amount DESC LIMIT 5;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Результат запроса 6 --- топ-5 кредитов}
+\label{tab:q6}
+\small
+\begin{tabular}{|r|r|r|l|r|l|}
+\hline
+\rowcolor{blue!15}
+\textbf{id} & \textbf{Сумма} & \textbf{Срок} & \textbf{Цель} & \textbf{Возр.} & \textbf{Риск} \\
+\hline
+916 & 18424 & 48 & Другое & 32 & Bad \\
+\hline
+96 & 15945 & 54 & Бизнес & 58 & Bad \\
+\hline
+819 & 15857 & 36 & Другое & 43 & Good \\
+\hline
+888 & 15672 & 48 & Бизнес & 23 & Bad \\
+\hline
+638 & 15653 & 60 & Радио/ТВ & 21 & Good \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Вывод:} 3 из 5 крупнейших кредитов (от 15.6k до 18.4k DM) оказались невозвратными.
+
+% ============================================================================
+% 5. ИТОГОВЫЕ ВЫВОДЫ
+% ============================================================================
+\newpage
+\section{Итоговые выводы}
+
+\begin{enumerate}
+  \item \textbf{Финансовое состояние счета}~--- наиболее мощный предиктор дефолта. Отрицательный баланс повышает вероятность невозврата до 49.3\%, а отсутствие счета снижает ее до 11.7\%.
+
+  \item \textbf{Срок и сумма кредитования:} увеличение срока свыше 24 месяцев и суммы свыше 4000~DM резко увеличивает долю проблемных займов. Проблемные заемщики берут в среднем на 32\% больше средств.
+
+  \item \textbf{Возрастной фактор:} заемщики до 25 лет~--- группа повышенного риска (40.9\%). Пик стабильности~--- 36--50 лет (22.6\%).
+
+  \item \textbf{Целевое назначение:} кредиты на подержанные авто (16.5\%) и бытовую технику (22.1\%) значительно безопаснее, чем на образование (44\%) и новые авто (38\%).
+\end{enumerate}
+
+\subsection{Бизнес-рекомендации для скоринговой системы}
+
+\begin{itemize}
+  \item Внедрить дифференцированные процентные ставки для молодых заемщиков ($<25$ лет).
+  \item Ограничить максимальный срок необеспеченных кредитов 36 месяцами.
+  \item Ввести скоринговый штраф при отрицательном балансе на расчетном счете.
+  \item Стимулировать открытие сберегательных вкладов как индикатор финансовой зрелости.
+\end{itemize}
+
+% ============================================================================
+% ЗАКЛЮЧЕНИЕ
+% ============================================================================
+\newpage
+\section*{ЗАКЛЮЧЕНИЕ}
+\addcontentsline{toc}{section}{Заключение}
+
+В ходе выполнения лабораторной работы №~3 были успешно решены все поставленные задачи:
+
+\begin{enumerate}
+  \item Загружен и подготовлен к анализу набор данных \textbf{German Credit Data} (1000 строк, 21 признак).
+  \item Подтверждено отсутствие пропусков и выполнено кодирование 13 категориальных признаков алгоритмом \texttt{LabelEncoder}, сформированы когортные и бинарные производные переменные.
+  \item Проведен описательный и корреляционный статистический анализ.
+  \item Разработан комплекс визуализаций (гистограммы с KDE, boxplot-ы, тепловая карта корреляций, столбчатые диаграммы) в разрешении 300~DPI.
+  \item Развернута реляционная база данных SQLite, создана таблица \texttt{german\_credit} и выполнено 6 аналитических SQL-запросов.
+  \item Оформлен подробный отчёт в соответствии со стандартами БГУ.
+\end{enumerate}
+
+\textbf{Перспективы дальнейшего анализа:}
+\begin{itemize}
+  \item Построение прогнозных моделей бинарной классификации (логистическая регрессия, Random Forest, XGBoost).
+  \item Оптимизация порога классификации с учетом асимметричной матрицы потерь 5:1.
+\end{itemize}
+
+\end{document}
