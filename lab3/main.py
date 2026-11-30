@@ -3,6 +3,14 @@ from pathlib import Path
 import argparse
 import pandas as pd
 
+if __package__ is None:
+    script_dir = str(Path(__file__).resolve().parent)
+    project_root = str(Path(__file__).resolve().parent.parent)
+    if script_dir in sys.path:
+        sys.path.remove(script_dir)
+    if project_root not in sys.path:
+        sys.path.insert(0, project_root)
+
 from lab3.data_loader import check_missing_values
 from lab3.preprocessing import prepare_dataset
 from lab3.statistics import (
@@ -61,8 +69,6 @@ def run_pipeline(figures_dir: Path, db_path: Path, verbose: bool = True):
         print(q_info["title"])
         print("-" * 60)
         print(query_results[q_key].to_string(index=False))
-
-    print("\nГотово.")
 
 
 def main():
