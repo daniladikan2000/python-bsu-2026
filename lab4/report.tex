@@ -1,0 +1,437 @@
+% !TEX program = xelatex
+% Отчёт по лабораторной работе № 3
+% Оформление: стандарт БГУ (Times New Roman 14pt, 1.5 интервал, поля 30/10/20/20 мм)
+\documentclass[a4paper,14pt]{extarticle}
+
+% ============================================================================
+% КОДИРОВКА И ШРИФТЫ (XeLaTeX)
+% ============================================================================
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Courier New}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+
+% ============================================================================
+% ГЕОМЕТРИЯ СТРАНИЦЫ (стандарт БГУ: левое 30 мм, правое 10 мм, верх/низ 20 мм)
+% ============================================================================
+\usepackage[
+  left=30mm,
+  right=10mm,
+  top=20mm,
+  bottom=20mm
+]{geometry}
+
+% ============================================================================
+% МЕЖСТРОЧНЫЙ ИНТЕРВАЛ (1.5) И АБЗАЦНЫЙ ОТСТУП (1.25 см)
+% ============================================================================
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\sloppy
+
+% ============================================================================
+% ГРАФИКА, ТАБЛИЦЫ, ЦВЕТА
+% ============================================================================
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+% ============================================================================
+% ЛИСТИНГИ КОДА
+% ============================================================================
+\usepackage{listings}
+\lstset{
+  basicstyle=\small\ttfamily,
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  breakatwhitespace=false,
+  tabsize=4,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  captionpos=b,
+  xleftmargin=1.25cm,
+  framexleftmargin=1.25cm,
+  extendedchars=true,
+  inputencoding=utf8
+}
+
+\lstdefinestyle{python}{
+  language=Python,
+  keywordstyle=\bfseries\color{blue!70!black},
+  stringstyle=\color{red!60!black},
+  commentstyle=\itshape\color{green!50!black},
+  morekeywords={as, with, True, False, None, self, yield, lambda}
+}
+
+\lstdefinestyle{sql}{
+  language=SQL,
+  keywordstyle=\bfseries\color{blue!70!black},
+  stringstyle=\color{red!60!black},
+  commentstyle=\itshape\color{green!50!black},
+  morekeywords={AUTOINCREMENT, TEXT, INTEGER, REAL, LIMIT, ROUND, AVG, SUM, COUNT, IF, CASE, WHEN, THEN, ELSE, END}
+}
+
+% ============================================================================
+% ЗАГОЛОВКИ СЕКЦИЙ (стандарт БГУ: 15pt полужирный, без точки в конце)
+% ============================================================================
+\usepackage{titlesec}
+
+% Заголовки основных структурных частей / глав: по центру, прописными, 15pt полужирный
+\titleformat{\section}
+  {\normalfont\fontsize{15}{18}\bfseries\centering}
+  {\thesection}{0.5em}{\MakeUppercase}
+
+% Заголовки разделов: с абзацного отступа, строчными (кроме первой), 15pt полужирный, без точки
+\titleformat{\subsection}
+  {\normalfont\fontsize{15}{18}\bfseries}
+  {\thesubsection}{0.5em}{}
+
+% Заголовки подразделов: с абзацного отступа, 14pt полужирный, без точки
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{14}{17}\bfseries}
+  {\thesubsubsection}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{\baselineskip}{2\baselineskip}
+\titlespacing*{\subsection}{\parindent}{1.5\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsection}{\parindent}{\baselineskip}{0.5\baselineskip}
+
+% Оформление заголовка ОГЛАВЛЕНИЕ по стандарту БГУ
+\addto\captionsrussian{\renewcommand{\contentsname}{\MakeUppercase{Оглавление}}}
+
+% ============================================================================
+% ПОДПИСИ К РИСУНКАМ, ТАБЛИЦАМ И ЛИСТИНГАМ (стандарт БГУ: через тире, без точки)
+% ============================================================================
+\usepackage{caption}
+\captionsetup[figure]{
+  labelsep=endash,
+  justification=centering,
+  font=small,
+  skip=6pt,
+  name=Рисунок
+}
+\captionsetup[table]{
+  labelsep=endash,
+  justification=raggedright,
+  singlelinecheck=false,
+  font=small,
+  skip=4pt,
+  name=Таблица
+}
+
+% ============================================================================
+% ГИПЕРССЫЛКИ
+% ============================================================================
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue!60!black,
+  citecolor=black,
+  pdfencoding=auto
+}
+
+% ============================================================================
+% НУМЕРАЦИЯ РИСУНКОВ / ТАБЛИЦ / ЛИСТИНГОВ В ПРЕДЕЛАХ РАЗДЕЛА
+% ============================================================================
+\usepackage{chngcntr}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\AtBeginDocument{
+  \counterwithin{lstlisting}{section}
+  \renewcommand{\lstlistingname}{Листинг}
+}
+
+% ============================================================================
+% КОЛОНТИТУЛЫ И НУМЕРАЦИЯ СТРАНИЦ
+% ============================================================================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% ============================================================================
+% МАТЕМАТИКА
+% ============================================================================
+\usepackage{amsmath,amssymb}
+
+% ============================================================================
+% НАЧАЛО ДОКУМЕНТА
+% ============================================================================
+\begin{document}
+
+% ТИТУЛЬНЫЙ ЛИСТ (по образцу отчёта лабораторной работы № 3)
+\thispagestyle{plain}
+\begin{center}
+\textbf{МИНИСТЕРСТВО ОБРАЗОВАНИЯ РЕСПУБЛИКИ БЕЛАРУСЬ}
+
+\textbf{БЕЛОРУССКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ}
+
+Факультет прикладной математики и информатики
+
+Кафедра фундаментальной математики и интеллектуальных систем
+
+\vspace{3.5cm}
+
+{\fontsize{20}{24}\selectfont\textbf{ОТЧЁТ}}
+
+{\fontsize{18}{22}\selectfont\textbf{по лабораторной работе № 4}}
+
+\vspace{0.5cm}
+
+{\fontsize{14}{17}\selectfont\textbf{«Виртуальная машина для исполнения байткода Python»}}
+
+\vspace{0.3cm}
+
+\textit{по дисциплине «Основы программирования на Python»}
+\end{center}
+
+\vspace{2.6cm}
+\begin{flushright}
+\textbf{Выполнил:}\\
+студент 2 курса\\
+Дикан Данила\\[0.7cm]
+\textbf{Проверил:}\\
+старший преподаватель\\
+Станислав Витальевич Шолтанюк
+\end{flushright}
+
+\vfill
+\begin{center}
+\textbf{Минск, 2026}
+\end{center}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section*{ВВЕДЕНИЕ}
+\addcontentsline{toc}{section}{Введение}
+
+Цель лабораторной работы — представить работающее приложение на языке Python и продемонстрировать его во время занятия. В качестве проекта выбрана виртуальная машина, написанная на Python и исполняющая байткод Python. Исходная реализация была выполнена в рамках большой домашней работы 04.3.HW1 Школы анализа данных.
+
+Тема курсовой работы связана с ультраметрическими пространствами и интегрированием на R-деревьях, поэтому проект виртуальной машины выбран как самостоятельное практическое приложение, демонстрирующее устройство языка Python.
+
+Для достижения цели решаются следующие задачи:
+\begin{enumerate}
+  \item описать основные компоненты виртуальной машины и цикл исполнения байткода;
+  \item показать устройство кадра исполнения, стека и диспетчеризации инструкций;
+  \item описать операции, реализованные в текущем подмножестве Python;
+  \item привести инструкции по запуску приложения и тестового стенда из каталога проекта;
+  \item определить ограничения текущей реализации.
+\end{enumerate}
+
+\newpage
+\section{Назначение и структура приложения}
+
+\subsection{Назначение виртуальной машины}
+
+Виртуальная машина принимает объект кода Python типа \texttt{types.CodeType} и выполняет содержащиеся в нём байткод-инструкции. Исходная строка программы предварительно преобразуется в объект кода функцией \texttt{compile()}. Для получения списка инструкций используется модуль \texttt{dis} стандартной библиотеки Python.
+
+Это учебная реализация механизма исполнения. Она не является отдельным полноценным интерпретатором-командой для запуска произвольных файлов \texttt{.py}: демонстрация выполняется через программный интерфейс \texttt{VirtualMachine.run()}, а тестовый стенд предоставляет удобный консольный запуск.
+
+README исходного задания запрещает использовать в реализации \texttt{exec}, \texttt{eval}, модуль \texttt{inspect} и \texttt{types.FunctionType}. В файле \texttt{vm.py} эти средства не используются; тестовый стенд применяет стандартный Python только как эталон для сравнения результатов.
+
+\subsection{Структура каталога}
+
+Реализация виртуальной машины находится в файле \texttt{lab4/vm.py}. В каталоге \texttt{lab4/vm\_project/} расположены тесты и вспомогательные модули. Основные компоненты:
+\begin{itemize}
+  \item \texttt{vm.py} — классы \texttt{Frame} и \texttt{VirtualMachine}, обработчики инструкций;
+  \item \texttt{vm\_runner.py} — компиляция строки в объект кода и перехват стандартного вывода;
+  \item \texttt{cases.py} — примеры исходных программ для проверки;
+  \item \texttt{test\_public.py}, \texttt{test\_stat.py}, \texttt{vm\_scorer.py} — сравнение результатов и статистика тестирования.
+\end{itemize}
+
+\newpage
+\section{Архитектура и алгоритм исполнения}
+
+\subsection{Кадр исполнения \texttt{Frame}}
+
+Класс \texttt{Frame} хранит состояние выполнения одного объекта кода: встроенные имена, глобальное и локальное пространства имён, стек значений, текущую инструкцию, индекс исполнения и отображение смещений байткода в индексы инструкций. Вызов функции создаёт отдельный кадр с подготовленными локальными переменными.
+
+Методы \texttt{push()}, \texttt{pop()}, \texttt{top()} и \texttt{popn()} реализуют базовые операции над стеком. Например, \texttt{popn()} снимает со стека несколько значений, сохраняя их исходный порядок:
+
+\begin{lstlisting}[style=python, caption={Извлечение нескольких значений из стека}, label={lst:popn}]
+def popn(self, n: int) -> tp.Any:
+    if n > 0:
+        returned = self.data_stack[-n:]
+        self.data_stack[-n:] = []
+        return returned
+    return []
+\end{lstlisting}
+
+\subsection{Цикл исполнения и диспетчеризация}
+
+Метод \texttt{Frame.run()} получает инструкции функцией \texttt{dis.get\_instructions()}, строит таблицу смещений и затем последовательно исполняет инструкции. Имя опкода переводится в имя метода-обработчика. Например, \texttt{LOAD\_CONST} соответствует методу \texttt{load\_const\_op()}:
+
+\begin{lstlisting}[style=python, caption={Вызов обработчика текущей инструкции}, label={lst:dispatch}]
+getattr(
+    self,
+    self.curr_instruction.opname.lower() + "_op",
+)(self.curr_instruction.argval)
+\end{lstlisting}
+
+Переходы по байткоду используют таблицу \texttt{offset\_to\_index}. При выполнении инструкции \texttt{RETURN\_VALUE} цикл завершает работу кадра и возвращает сохранённое значение.
+
+\subsection{Точка входа \texttt{VirtualMachine}}
+
+Метод \texttt{VirtualMachine.run()} формирует начальный контекст и запускает первый кадр:
+
+\begin{lstlisting}[style=python, caption={Создание начального кадра виртуальной машины}, label={lst:vmrun}]
+def run(self, code_obj: types.CodeType) -> None:
+    globals_context: dict[str, tp.Any] = {}
+    frame = Frame(
+        code_obj,
+        builtins.globals()['__builtins__'],
+        globals_context,
+        globals_context,
+    )
+    return frame.run()
+\end{lstlisting}
+
+На верхнем уровне глобальное и локальное пространства имён используют один словарь. Создание кадра для функции позволяет повторно использовать тот же механизм исполнения для вложенных вызовов.
+
+\newpage
+\section{Реализация операций и поддерживаемые возможности}
+
+\subsection{Арифметические операции}
+
+Обработчик \texttt{binary\_op\_op()} использует таблицу \texttt{binary\_operations}, в которой аргумент инструкции сопоставлен функции из модуля \texttt{operator}. Основная часть обработчика извлекает операнды и помещает результат на стек:
+
+\begin{lstlisting}[style=python, caption={Выполнение бинарной операции над значениями стека}, label={lst:binary}]
+rhs = self.pop()
+lhs = self.pop()
+operation = binary_operations[arg]
+self.push(operation(lhs, rhs))
+\end{lstlisting}
+
+Правый операнд извлекается первым, левый — вторым. Поэтому, например, вычитание сохраняет требуемый порядок \texttt{lhs - rhs}. Таблица также связывает аргументы байткода со сложением, умножением, делением, операциями над битами и некоторыми операциями присваивания.
+
+\subsection{Реализованное подмножество Python}
+
+В текущем файле \texttt{vm.py} имеются обработчики для следующих групп инструкций:
+\begin{itemize}
+  \item константы, переменные и пространства имён;
+  \item арифметические, логические и сравнительные операции;
+  \item условные переходы, циклы и итераторы;
+  \item построение списков, кортежей, множеств, словарей, срезов и форматированных строк;
+  \item вызовы функций, связывание аргументов и значения по умолчанию;
+  \item атрибуты, индексирование, создание классов и импорт;
+  \item явное возбуждение исключений.
+\end{itemize}
+
+Точный перечень зависит от обработчиков, реализованных в \texttt{vm.py}. README исходного задания рекомендует изучать опкоды через документацию модуля \texttt{dis} и наращивать поддержку от арифметики и коллекций к функциям и классам \cite{shad,dis}.
+
+\subsection{Ограничения}
+
+Виртуальная машина реализует подмножество CPython, поэтому не предназначена для исполнения любой программы Python. В частности, в текущем коде нет полного набора обработчиков для генераторов, асинхронного исполнения и контекстных менеджеров; метод \texttt{resume\_op()} оставлен заглушкой. Обработчик \texttt{RAISE\_VARARGS} не означает полной реализации всех сценариев \texttt{try/except/finally}.
+
+Версия Python имеет значение, поскольку набор байткод-инструкций меняется между выпусками. Проверка версии в тестовом файле требует Python 3.14.7.
+
+\newpage
+\section{Запуск приложения и проверка}
+
+\subsection{Требования к среде}
+
+Для запуска тестового стенда требуется Python 3.14.7 и пакет \texttt{pytest}. В корне данного репозитория подготовлено виртуальное окружение \texttt{.venv}. Команды ниже выполняются из папки \texttt{lab4/vm\_project}.
+
+\begin{lstlisting}[caption={Переход в каталог тестового проекта и установка pytest}, label={lst:setup}]
+cd lab4/vm_project
+../../.venv/bin/python -m pip install pytest
+\end{lstlisting}
+
+Команда установки нужна только в том случае, если \texttt{pytest} ещё не установлен в данном окружении.
+
+\subsection{Запуск одного и полного набора тестов}
+
+Запуск одного простого примера:
+
+\begin{lstlisting}[caption={Запуск теста simple из каталога проекта}, label={lst:onesimple}]
+PYTHONPATH=.. ../../.venv/bin/python -m pytest \
+  'test_public.py::test_all_cases[simple]' -vvv
+\end{lstlisting}
+
+Запуск полного публичного набора:
+
+\begin{lstlisting}[caption={Запуск всех публичных тестов}, label={lst:alltests}]
+PYTHONPATH=.. ../../.venv/bin/python -m pytest test_public.py -vvv --tb=no
+\end{lstlisting}
+
+Просмотр распределения инструкций по тестовым примерам:
+
+\begin{lstlisting}[caption={Вывод статистики тестовых примеров}, label={lst:stats}]
+PYTHONPATH=.. ../../.venv/bin/python -m pytest test_stat.py -s
+\end{lstlisting}
+
+Префикс \texttt{PYTHONPATH=..} добавляет родительский каталог \texttt{lab4} в путь поиска модулей, поэтому тесты находят вынесенный отдельно файл \texttt{vm.py}. Кавычки в команде одного теста защищают квадратные скобки в оболочке \texttt{zsh}.
+
+\subsection{Ручная демонстрация через API}
+
+У виртуальной машины нет отдельной команды для открытия файлов \texttt{.py}. Исходный текст компилируется функцией \texttt{compile()}, после чего объект кода передаётся в \texttt{VirtualMachine.run()}. Пример повторяет тестовый случай \texttt{simple} из \texttt{cases.py}. Из каталога \texttt{lab4/vm\_project} его можно запустить командой:
+
+\begin{lstlisting}[caption={Ручной запуск короткого примера из каталога проекта}, label={lst:manual}]
+PYTHONPATH=.. ../../.venv/bin/python - <<'PY'
+import vm
+
+source = """
+def f():
+    print(17)
+f()
+"""
+code = compile(source, "<demo>", "exec")
+vm.VirtualMachine().run(code)
+PY
+\end{lstlisting}
+
+Ожидаемый вывод:
+\begin{lstlisting}
+17
+\end{lstlisting}
+
+Тестовый стенд выполняет один и тот же объект кода через виртуальную машину и стандартный Python, перехватывает стандартный вывод и сравнивает его. При исключении сравниваются типы исключений. Результат каждого запуска отображается в консоли.
+
+\newpage
+\section*{ЗАКЛЮЧЕНИЕ}
+\addcontentsline{toc}{section}{Заключение}
+
+В работе рассмотрена виртуальная машина, реализованная на языке Python и исполняющая байткод Python. Описаны кадр исполнения, стек данных, цикл диспетчеризации, обработчики операций и точка входа приложения. Приведены примеры кода из реализации и команды для запуска тестового стенда из каталога проекта.
+
+Рассматриваемая программа является учебной реализацией подмножества байткода CPython. Её можно использовать для демонстрации того, как исходная программа преобразуется в инструкции, как эти инструкции управляют стеком и как тестовый стенд сравнивает результат с эталонным интерпретатором.
+
+\newpage
+\renewcommand{\refname}{Список использованных источников}
+\addcontentsline{toc}{section}{Список использованных источников}
+
+\begin{thebibliography}{9}
+\bibitem{shad}
+Школа анализа данных. Большая домашняя работа 04.3.HW1. Задание «Виртуальная машина»: README и исходные файлы каталога \texttt{tasks/vm}. Учебные материалы.
+
+\bibitem{dis}
+Python Software Foundation. \textit{dis — Disassembler for Python bytecode} [Электронный ресурс]. Python 3.14 documentation. URL: \url{https://docs.python.org/3.14/library/dis.html} (дата обращения: 08.12.2026).
+
+\end{thebibliography}
+
+\end{document}
